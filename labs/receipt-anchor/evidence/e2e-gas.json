@@ -1,0 +1,9 @@
+{
+  "note": "gasUsed from transaction receipts on a local anvil node",
+  "gas_used": {
+    "deploy": 422248,
+    "setPublisher": 46600,
+    "anchor_first": 94794,
+    "anchor_next": 79972
+  }
+}

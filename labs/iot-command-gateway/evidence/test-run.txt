@@ -1,0 +1,164 @@
+# iot-command-gateway test run
+date_utc: 2026-12-02T06:09:57Z
+os: Linux 7.3.6-1-cachyos x86_64
+cpu: 12th Gen Intel(R) Core(TM) i7-12650H (16 threads)
+python: 3.12.16
+paho-mqtt: 2.2.0
+pytest: 9.2.0
+mosquitto: 2.1.2
+transport: private mosquitto on 127.0.0.1, random port; simulated devices only
+
+## pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- ./.venv/bin/python
+rootdir: .
+collecting ... collected 26 items
+
+tests/test_adversarial.py::test_garbage_on_status_and_ack_topics_does_not_kill_gateway PASSED [  3%]
+tests/test_adversarial.py::test_malformed_command_does_not_kill_device PASSED [  7%]
+tests/test_adversarial.py::test_ack_for_rejected_or_expired_op_does_not_flip_it_to_ok PASSED [ 11%]
+tests/test_adversarial.py::test_ack_with_non_bool_ok_is_malformed PASSED [ 15%]
+tests/test_adversarial.py::test_malformed_request_is_rejected_not_stuck PASSED [ 19%]
+tests/test_adversarial.py::test_ttl_must_be_finite_positive_and_capped PASSED [ 23%]
+tests/test_adversarial.py::test_full_queue_reason_is_queue_full PASSED   [ 26%]
+tests/test_adversarial.py::test_replay_wait_uses_the_recorded_ttl PASSED [ 30%]
+tests/test_adversarial.py::test_reopened_receipt_log_continues_the_chain PASSED [ 34%]
+tests/test_adversarial.py::test_tail_truncation_is_detected_against_a_kept_head PASSED [ 38%]
+tests/test_adversarial.py::test_duplicate_key_or_unreadable_row_fails_verify PASSED [ 42%]
+tests/test_gateway.py::test_command_delivered_acked_and_receipted PASSED [ 46%]
+tests/test_gateway.py::test_duplicate_op_id_is_delivered_once_and_returns_recorded_result PASSED [ 50%]
+tests/test_gateway.py::test_concurrent_duplicates_of_one_op_id_actuate_once PASSED [ 53%]
+tests/test_gateway.py::test_same_op_id_with_different_request_is_refused PASSED [ 57%]
+tests/test_gateway.py::test_command_outside_allowlist_is_rejected_and_receipted PASSED [ 61%]
+tests/test_gateway.py::test_out_of_range_and_malformed_values_are_rejected PASSED [ 65%]
+tests/test_gateway.py::test_offline_device_gets_queued_command_once_when_back PASSED [ 69%]
+tests/test_gateway.py::test_offline_command_expires_and_is_never_delivered PASSED [ 73%]
+tests/test_gateway.py::test_offline_queue_is_bounded PASSED              [ 76%]
+tests/test_gateway.py::test_crashed_device_is_marked_offline_by_last_will PASSED [ 80%]
+tests/test_gateway.py::test_lost_ack_is_retried_without_double_actuation PASSED [ 84%]
+tests/test_gateway.py::test_no_ack_at_all_gives_outcome_unknown_and_late_ack_resolves PASSED [ 88%]
+tests/test_gateway.py::test_flaky_sensor_each_op_handled_once PASSED     [ 92%]
+tests/test_gateway.py::test_receipt_chain_verifies PASSED                [ 96%]
+tests/test_gateway.py::test_receipt_chain_detects_edit_deletion_and_rehash PASSED [100%]
+
+============================= 26 passed in 51.45s ==============================
+
+## load: 16 clients, 3000 submits, TCP_NODELAY on
+{
+  "actuations_equal_unique_ops": true,
+  "client_threads": 16,
+  "cpu_count": 16,
+  "date_utc": "2026-12-02T06:10:50Z",
+  "device_actuations": 2703,
+  "devices": 12,
+  "duplicate_submits": 297,
+  "label": "loopback measurement, one machine, simulated devices, not a fleet benchmark",
+  "latency_ms": {
+    "max": 23.0,
+    "p50": 5.713,
+    "p95": 7.098,
+    "p99": 11.14
+  },
+  "mosquitto": "2.1.2",
+  "paho_mqtt": "2.2.0",
+  "python": "3.12.16",
+  "receipt_chain_error": null,
+  "receipt_chain_ok": true,
+  "receipt_kinds": {
+    "ack": 2703,
+    "intent": 2703,
+    "presence": 12,
+    "replay": 297,
+    "sent": 2703
+  },
+  "receipt_rows": 8418,
+  "retransmits": 0,
+  "statuses": {
+    "ok": 3000
+  },
+  "submits": 3000,
+  "submits_per_s": 2939.4,
+  "tcp_nodelay": true,
+  "unique_ops": 2703,
+  "wall_s": 1.021
+}
+
+## load: 1 client, 300 submits, TCP_NODELAY on
+{
+  "actuations_equal_unique_ops": true,
+  "client_threads": 1,
+  "cpu_count": 16,
+  "date_utc": "2026-12-02T06:10:57Z",
+  "device_actuations": 269,
+  "devices": 12,
+  "duplicate_submits": 31,
+  "label": "loopback measurement, one machine, simulated devices, not a fleet benchmark",
+  "latency_ms": {
+    "max": 1.87,
+    "p50": 0.429,
+    "p95": 0.572,
+    "p99": 0.756
+  },
+  "mosquitto": "2.1.2",
+  "paho_mqtt": "2.2.0",
+  "python": "3.12.16",
+  "receipt_chain_error": null,
+  "receipt_chain_ok": true,
+  "receipt_kinds": {
+    "ack": 269,
+    "intent": 269,
+    "presence": 12,
+    "replay": 31,
+    "sent": 269
+  },
+  "receipt_rows": 850,
+  "retransmits": 0,
+  "statuses": {
+    "ok": 300
+  },
+  "submits": 300,
+  "submits_per_s": 2473.1,
+  "tcp_nodelay": true,
+  "unique_ops": 269,
+  "wall_s": 0.121
+}
+
+## load: 1 client, 300 submits, TCP_NODELAY off (baseline)
+{
+  "actuations_equal_unique_ops": true,
+  "client_threads": 1,
+  "cpu_count": 16,
+  "date_utc": "2026-12-02T06:11:27Z",
+  "device_actuations": 269,
+  "devices": 12,
+  "duplicate_submits": 31,
+  "label": "loopback measurement, one machine, simulated devices, not a fleet benchmark",
+  "latency_ms": {
+    "max": 84.226,
+    "p50": 82.2,
+    "p95": 83.951,
+    "p99": 84.112
+  },
+  "mosquitto": "2.1.2",
+  "paho_mqtt": "2.2.0",
+  "python": "3.12.16",
+  "receipt_chain_error": null,
+  "receipt_chain_ok": true,
+  "receipt_kinds": {
+    "ack": 269,
+    "intent": 269,
+    "presence": 12,
+    "replay": 31,
+    "sent": 269
+  },
+  "receipt_rows": 850,
+  "retransmits": 0,
+  "statuses": {
+    "ok": 300
+  },
+  "submits": 300,
+  "submits_per_s": 13.5,
+  "tcp_nodelay": false,
+  "unique_ops": 269,
+  "wall_s": 22.22
+}

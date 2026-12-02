@@ -1,0 +1,181 @@
+receipt-anchor test run
+date_utc: 2026-12-02T06:09:47Z
+forge:  forge Version: 1.8.4
+anvil:  anvil Version: 1.8.4
+cast:   cast Version: 1.8.4
+python: Python 3.14.10
+solc:   solc_version = "0.8.28"
+
+### forge build --force
+Compiling 2 files with Solc 0.8.28
+Solc 0.8.28 finished in 255.12ms
+Compiler run successful!
+warning[missing-events-access-control]: `publisherOf` is changed without an event but is used for access control
+   ╭▸ src/ReceiptAnchor.sol:45:9
+   │
+45 │         publisherOf[ns] = publisher;
+   │         ━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/ReceiptAnchor.sol:59:57
+   │
+59 │         _checkpoints[ns][seq] = Checkpoint(head, count, uint64(block.number), uint64(block.timestamp));
+   │                                                         ━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/ReceiptAnchor.sol:59:79
+   │
+59 │         _checkpoints[ns][seq] = Checkpoint(head, count, uint64(block.number), uint64(block.timestamp));
+   │                                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+### exit 0
+
+### forge test
+No files changed, compilation skipped
+
+Ran 16 tests for test/ReceiptAnchor.t.sol:ReceiptAnchorTest
+[PASS] testFuzz_AnySenderButPublisherRejected(address,bytes32,uint64) (runs: 512, μ: 34736, ~: 34831)
+[PASS] testFuzz_OnlyNextSeqAccepted(uint64) (runs: 512, μ: 212461, ~: 212456)
+[PASS] testFuzz_StoredCheckpointImmutable(bytes32,uint64,bytes32,uint64) (runs: 512, μ: 141460, ~: 141655)
+[PASS] test_AnchorStoresCheckpointAndEmits() (gas: 122624)
+[PASS] test_CannotOverwriteSameSeq() (gas: 139939)
+[PASS] test_CannotSkipSeq() (gas: 36207)
+[PASS] test_CountCannotGoBackwardsOrStay() (gas: 244993)
+[PASS] test_NamespacesAreIndependent() (gas: 221688)
+[PASS] test_OnlyAdminSetsPublisher() (gas: 30544)
+[PASS] test_PublisherOfOtherNamespaceRejected() (gas: 33762)
+[PASS] test_RotationKeepsHistoryAndRevokesOldKey() (gas: 247863)
+[PASS] test_SeqZeroRejected() (gas: 36147)
+[PASS] test_UnassignedNamespaceRejected() (gas: 33667)
+[PASS] test_UnknownCheckpointReverts() (gas: 21554)
+[PASS] test_WrongPublisherRejected() (gas: 33794)
+[PASS] test_ZeroCountAndZeroHeadRejected() (gas: 64636)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 15.86ms (45.06ms CPU time)
+
+Ran 1 test for test/ReceiptAnchor.t.sol:ReceiptAnchorInvariant
+[PASS]
+ReceiptAnchorInvariant invariants:
+[PASS] invariant_NoOverwrite
+[PASS] invariant_OnlyPublisherWrites
+[PASS] invariant_SeqNeverGoesBackwards
+ ReceiptAnchorInvariant invariants (runs: 128, calls: 8192, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Handler  | anchor   | 4168  | 0       | 0        |
+|----------+----------+-------+---------+----------|
+| Handler  | rotate   | 4024  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 947.10ms (945.45ms CPU time)
+
+Ran 2 test suites in 949.50ms (962.97ms CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)
+### exit 0
+
+### forge test --gas-report --match-contract ReceiptAnchorTest
+No files changed, compilation skipped
+
+Ran 16 tests for test/ReceiptAnchor.t.sol:ReceiptAnchorTest
+[PASS] testFuzz_AnySenderButPublisherRejected(address,bytes32,uint64) (runs: 512, μ: 34736, ~: 34831)
+[PASS] testFuzz_OnlyNextSeqAccepted(uint64) (runs: 512, μ: 212461, ~: 212456)
+[PASS] testFuzz_StoredCheckpointImmutable(bytes32,uint64,bytes32,uint64) (runs: 512, μ: 141460, ~: 141655)
+[PASS] test_AnchorStoresCheckpointAndEmits() (gas: 122624)
+[PASS] test_CannotOverwriteSameSeq() (gas: 139939)
+[PASS] test_CannotSkipSeq() (gas: 36207)
+[PASS] test_CountCannotGoBackwardsOrStay() (gas: 244993)
+[PASS] test_NamespacesAreIndependent() (gas: 221688)
+[PASS] test_OnlyAdminSetsPublisher() (gas: 30544)
+[PASS] test_PublisherOfOtherNamespaceRejected() (gas: 33762)
+[PASS] test_RotationKeepsHistoryAndRevokesOldKey() (gas: 247863)
+[PASS] test_SeqZeroRejected() (gas: 36147)
+[PASS] test_UnassignedNamespaceRejected() (gas: 33667)
+[PASS] test_UnknownCheckpointReverts() (gas: 21554)
+[PASS] test_WrongPublisherRejected() (gas: 33794)
+[PASS] test_ZeroCountAndZeroHeadRejected() (gas: 64636)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 21.55ms (63.14ms CPU time)
+
+╭----------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/ReceiptAnchor.sol:ReceiptAnchor Contract |                 |       |        |       |         |
++===================================================================================================+
+| Deployment Cost                              | Deployment Size |       |        |       |         |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                            0 |            1758 |       |        |       |         |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                              |                 |       |        |       |         |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                | Min             | Avg   | Median | Max   | # Calls |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+| anchor                                       |           24761 | 58057 |  29567 | 94878 |    1561 |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+| checkpoint                                   |             570 |  7331 |   7375 |  7375 |     263 |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+| latestSeq                                    |            2463 |  2463 |   2463 |  2463 |       3 |
+|----------------------------------------------+-----------------+-------+--------+-------+---------|
+| setPublisher                                 |           22082 | 45171 |  46384 | 46396 |      34 |
+╰----------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+
+Ran 1 test suite in 45.61ms (21.55ms CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)
+### exit 0
+
+### mutation check (each mutant must be killed by the Foundry suite)
+mutant no-publisher-check: KILLED by: invariant_OnlyPublisherWrites testFuzz_AnySenderButPublisherRejected test_PublisherOfOtherNamespaceRejected test_RotationKeepsHistoryAndRevokesOldKey test_UnassignedNamespaceRejected test_WrongPublisherRejected 
+mutant seq-overwrite: KILLED by: invariant_NoOverwrite invariant_SeqNeverGoesBackwards test_CannotOverwriteSameSeq testFuzz_OnlyNextSeqAccepted testFuzz_StoredCheckpointImmutable 
+mutant no-count-check: KILLED by: invariant_NoOverwrite test_CountCannotGoBackwardsOrStay test_ZeroCountAndZeroHeadRejected 
+mutant admin-anyone: KILLED by: test_OnlyAdminSetsPublisher 
+mutant zero-head-allowed: KILLED by: test_ZeroCountAndZeroHeadRejected 
+
+### python3 -I tests/test_e2e.py -v
+test_anchors_landed_with_sequence_1_and_2 (__main__.LocalChainE2E.test_anchors_landed_with_sequence_1_and_2) ... ok
+test_broken_log_not_anchored (__main__.LocalChainE2E.test_broken_log_not_anchored) ... ok
+test_cli_end_to_end_exit_codes (__main__.LocalChainE2E.test_cli_end_to_end_exit_codes) ... ok
+test_consistent_rewrite_caught_and_bracketed (__main__.LocalChainE2E.test_consistent_rewrite_caught_and_bracketed) ... ok
+test_consistent_rewrite_in_first_window (__main__.LocalChainE2E.test_consistent_rewrite_in_first_window) ... ok
+test_naive_tamper_points_at_first_bad_row (__main__.LocalChainE2E.test_naive_tamper_points_at_first_bad_row) ... ok
+test_non_local_chain_id_refused (__main__.LocalChainE2E.test_non_local_chain_id_refused) ... ok
+test_tamper_two_rows_reports_the_earlier (__main__.LocalChainE2E.test_tamper_two_rows_reports_the_earlier) ... ok
+test_truncated_log_caught (__main__.LocalChainE2E.test_truncated_log_caught) ... ok
+test_unanchored_tail_reported_separately (__main__.LocalChainE2E.test_unanchored_tail_reported_separately) ... ok
+test_untouched_log_verifies (__main__.LocalChainE2E.test_untouched_log_verifies) ... ok
+test_wrong_publisher_rejected_on_chain (__main__.LocalChainE2E.test_wrong_publisher_rejected_on_chain) ... ok
+
+E2E GAS (tx receipts, local anvil): {"deploy": 422248, "setPublisher": 46600, "anchor_first": 94794, "anchor_next": 79972}
+test_clean_log_passes (__main__.LogFormatTest.test_clean_log_passes) ... ok
+test_consistent_rewrite_passes_offline (__main__.LogFormatTest.test_consistent_rewrite_passes_offline) ... ok
+test_deleted_row_found (__main__.LogFormatTest.test_deleted_row_found) ... ok
+test_duplicate_key_row_rejected (__main__.LogFormatTest.test_duplicate_key_row_rejected) ... ok
+test_edited_payload_found_at_exact_row (__main__.LogFormatTest.test_edited_payload_found_at_exact_row) ... ok
+test_extra_field_found (__main__.LogFormatTest.test_extra_field_found) ... ok
+test_hash_is_sha256_of_canonical_row_without_hash (__main__.LogFormatTest.test_hash_is_sha256_of_canonical_row_without_hash) ... ok
+test_missing_or_malformed_log_is_error_exit_2 (__main__.LogFormatTest.test_missing_or_malformed_log_is_error_exit_2) ... ok
+test_namespace_is_keccak_of_utf8_even_for_hex_looking_names (__main__.LogFormatTest.test_namespace_is_keccak_of_utf8_even_for_hex_looking_names) ... ok
+test_non_local_rpc_refused (__main__.LogFormatTest.test_non_local_rpc_refused) ... ok
+test_non_object_or_bool_seq_rejected (__main__.LogFormatTest.test_non_object_or_bool_seq_rejected) ... ok
+test_swapped_rows_found (__main__.LogFormatTest.test_swapped_rows_found) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.765s
+
+OK
+### exit 0
+
+RESULT: ALL STEPS PASSED

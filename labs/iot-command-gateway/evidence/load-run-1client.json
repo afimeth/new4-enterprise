@@ -1,0 +1,38 @@
+{
+  "actuations_equal_unique_ops": true,
+  "client_threads": 1,
+  "cpu_count": 16,
+  "date_utc": "2026-12-02T06:10:57Z",
+  "device_actuations": 269,
+  "devices": 12,
+  "duplicate_submits": 31,
+  "label": "loopback measurement, one machine, simulated devices, not a fleet benchmark",
+  "latency_ms": {
+    "max": 1.87,
+    "p50": 0.429,
+    "p95": 0.572,
+    "p99": 0.756
+  },
+  "mosquitto": "2.1.2",
+  "paho_mqtt": "2.2.0",
+  "python": "3.12.16",
+  "receipt_chain_error": null,
+  "receipt_chain_ok": true,
+  "receipt_kinds": {
+    "ack": 269,
+    "intent": 269,
+    "presence": 12,
+    "replay": 31,
+    "sent": 269
+  },
+  "receipt_rows": 850,
+  "retransmits": 0,
+  "statuses": {
+    "ok": 300
+  },
+  "submits": 300,
+  "submits_per_s": 2473.1,
+  "tcp_nodelay": true,
+  "unique_ops": 269,
+  "wall_s": 0.121
+}

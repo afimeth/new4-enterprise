@@ -1,0 +1,35 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local scratch and build output
+/tmp/
+/scratch/
+*.log
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Foundry / Hardhat / Cargo build output (labs)
+out/
+cache/
+broadcast/
+artifacts/
+target/
+
+# Never commit secrets or private evidence into this catalog
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.sqlite
+*.db
+/private/
+/evidence-private/
